@@ -1,0 +1,699 @@
+{
+  "name": "japan-hot-days",
+  "title": "Hot Days and Hot Nights in Japan since 1910",
+  "description": "Weather stations in Japan averaged ten days of 35°C or more in 2025, the most since 1910; a century ago it was about one a year. Days of 30°C and 35°C, nights that stay above 25°C and frost days for every year, from 13 stations little affected by city growth.",
+  "keywords": [
+    "japan hot days per year",
+    "japan days over 35 degrees",
+    "japan extreme heat",
+    "japan tropical nights",
+    "japan heat record 2025",
+    "japan summer temperature history",
+    "moushobi",
+    "japan climate change data",
+    "japan frost days"
+  ],
+  "licenses": [
+    {
+      "name": "CC-BY-4.0",
+      "title": "Creative Commons Attribution 4.0, allowed by the Japan Meteorological Agency's terms in place of its Public Data License 1.0",
+      "path": "https://www.jma.go.jp/jma/en/copyright.html"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Japan Meteorological Agency, long-term changes in heavy rain, extremely hot days and other extremes (in Japanese)",
+      "path": "https://www.data.jma.go.jp/cpdinfo/extreme/extreme_p.html"
+    },
+    {
+      "title": "Japan Meteorological Agency, days of 35°C or more (CSV)",
+      "path": "https://www.data.jma.go.jp/cpdinfo/extreme/csv/max35up_p.csv"
+    },
+    {
+      "title": "Japan Meteorological Agency, days of 30°C or more (CSV)",
+      "path": "https://www.data.jma.go.jp/cpdinfo/extreme/csv/max30up_p.csv"
+    },
+    {
+      "title": "Japan Meteorological Agency, nights of 25°C or more (CSV)",
+      "path": "https://www.data.jma.go.jp/cpdinfo/extreme/csv/min25up_p.csv"
+    },
+    {
+      "title": "Japan Meteorological Agency, days with a low under 0°C (CSV)",
+      "path": "https://www.data.jma.go.jp/cpdinfo/extreme/csv/min0down_p.csv"
+    }
+  ],
+  "upkeep": {
+    "mode": "living",
+    "refresh": "annual",
+    "workflow": ".github/workflows/update.yml",
+    "maxLagDays": 450,
+    "gate": {
+      "minRows": 116,
+      "resources": {
+        "hot-days": {
+          "key": "year",
+          "dateField": "year",
+          "maxKeyLoss": 0
+        }
+      }
+    }
+  },
+  "status": "monitored",
+  "resources": [
+    {
+      "name": "hot-days",
+      "path": "data/hot-days.csv",
+      "title": "Hot days, hot nights and frost days in Japan each year, average of 13 stations",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": [
+          "year"
+        ],
+        "missingValues": [
+          ""
+        ],
+        "fields": [
+          {
+            "name": "year",
+            "type": "year",
+            "description": "Calendar year."
+          },
+          {
+            "name": "days_35c_or_more",
+            "type": "number",
+            "description": "Days in the year with a high of 35°C or more, averaged over 13 stations. Japan calls these extremely hot days (moushobi)."
+          },
+          {
+            "name": "days_30c_or_more",
+            "type": "number",
+            "description": "Days in the year with a high of 30°C or more, averaged over 13 stations. Includes the days of 35°C or more."
+          },
+          {
+            "name": "nights_25c_or_more",
+            "type": "number",
+            "description": "Days in the year whose low, over the whole day, was 25°C or more, averaged over 13 stations. Known as tropical nights. Blank before 1929, where the source's file begins."
+          },
+          {
+            "name": "frost_days",
+            "type": "number",
+            "description": "Days in the year with a low under 0°C, averaged over 13 stations."
+          }
+        ]
+      }
+    }
+  ],
+  "views": [
+    {
+      "name": "days-of-35c",
+      "title": "Japan's stations averaged ten days of 35°C or more in 2025, the third record year in a row",
+      "description": "Days a year with a high of at least 35°C (95°F), averaged over 13 weather stations little affected by city growth. Dark bars are the three record years 2023, 2024 and 2025.",
+      "resources": [
+        "hot-days"
+      ],
+      "specType": "vega-lite",
+      "spec": {
+        "width": "container",
+        "height": 340,
+        "layer": [
+          {
+            "transform": [
+              {
+                "calculate": "isDate(datum.year) ? utcyear(datum.year) : toNumber(datum.year)",
+                "as": "yr"
+              },
+              {
+                "calculate": "toNumber(datum.days_35c_or_more)",
+                "as": "v"
+              }
+            ],
+            "mark": {
+              "type": "bar",
+              "size": 4.5
+            },
+            "encoding": {
+              "x": {
+                "field": "yr",
+                "type": "quantitative",
+                "axis": {
+                  "title": "Year",
+                  "format": "d",
+                  "tickCount": 8,
+                  "grid": false
+                },
+                "scale": {
+                  "domainMin": 1908,
+                  "nice": false
+                }
+              },
+              "y": {
+                "field": "v",
+                "type": "quantitative",
+                "axis": {
+                  "title": "Days a year, average per station",
+                  "tickCount": 6
+                },
+                "scale": {
+                  "domainMin": 0
+                }
+              },
+              "color": {
+                "condition": {
+                  "test": "datum.yr >= 2023 && datum.yr <= 2025",
+                  "value": "#111827"
+                },
+                "value": "#8b929d"
+              },
+              "tooltip": [
+                {
+                  "field": "yr",
+                  "title": "Year",
+                  "format": "d"
+                },
+                {
+                  "field": "v",
+                  "title": "Days of 35°C or more",
+                  "format": ".1f"
+                }
+              ]
+            }
+          },
+          {
+            "transform": [
+              {
+                "calculate": "isDate(datum.year) ? utcyear(datum.year) : toNumber(datum.year)",
+                "as": "yr"
+              },
+              {
+                "filter": "datum.yr == 2025"
+              },
+              {
+                "calculate": "toNumber(datum.days_35c_or_more)",
+                "as": "v"
+              }
+            ],
+            "mark": {
+              "type": "text",
+              "fontSize": 12,
+              "color": "#111827",
+              "text": "2025: 10.2 days",
+              "align": "right",
+              "dx": -6,
+              "dy": 2,
+              "fontWeight": "bold"
+            },
+            "encoding": {
+              "x": {
+                "field": "yr",
+                "type": "quantitative",
+                "axis": {
+                  "title": "Year",
+                  "format": "d",
+                  "tickCount": 8,
+                  "grid": false
+                },
+                "scale": {
+                  "domainMin": 1908,
+                  "nice": false
+                }
+              },
+              "y": {
+                "field": "v",
+                "type": "quantitative"
+              }
+            }
+          },
+          {
+            "transform": [
+              {
+                "calculate": "isDate(datum.year) ? utcyear(datum.year) : toNumber(datum.year)",
+                "as": "yr"
+              },
+              {
+                "filter": "datum.yr == 1994"
+              },
+              {
+                "calculate": "toNumber(datum.days_35c_or_more)",
+                "as": "v"
+              }
+            ],
+            "mark": {
+              "type": "text",
+              "fontSize": 12,
+              "color": "#6b7280",
+              "text": "1994: 6.5",
+              "align": "center",
+              "dy": -9
+            },
+            "encoding": {
+              "x": {
+                "field": "yr",
+                "type": "quantitative",
+                "axis": {
+                  "title": "Year",
+                  "format": "d",
+                  "tickCount": 8,
+                  "grid": false
+                },
+                "scale": {
+                  "domainMin": 1908,
+                  "nice": false
+                }
+              },
+              "y": {
+                "field": "v",
+                "type": "quantitative"
+              }
+            }
+          },
+          {
+            "transform": [
+              {
+                "calculate": "isDate(datum.year) ? utcyear(datum.year) : toNumber(datum.year)",
+                "as": "yr"
+              },
+              {
+                "filter": "datum.yr == 1942"
+              },
+              {
+                "calculate": "toNumber(datum.days_35c_or_more)",
+                "as": "v"
+              }
+            ],
+            "mark": {
+              "type": "text",
+              "fontSize": 12,
+              "color": "#6b7280",
+              "text": "1942: 5.2",
+              "align": "center",
+              "dy": -9
+            },
+            "encoding": {
+              "x": {
+                "field": "yr",
+                "type": "quantitative",
+                "axis": {
+                  "title": "Year",
+                  "format": "d",
+                  "tickCount": 8,
+                  "grid": false
+                },
+                "scale": {
+                  "domainMin": 1908,
+                  "nice": false
+                }
+              },
+              "y": {
+                "field": "v",
+                "type": "quantitative"
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "hot-nights",
+      "title": "Hot nights in Japan have doubled, from 12 a year in 1929–1958 to 26 a year in 1996–2025",
+      "description": "Days a year when the temperature never fell below 25°C (77°F), averaged over the same 13 stations. The lines are 30-year averages, the comparison the Japan Meteorological Agency makes.",
+      "resources": [
+        "hot-days"
+      ],
+      "specType": "vega-lite",
+      "spec": {
+        "width": "container",
+        "height": 320,
+        "layer": [
+          {
+            "transform": [
+              {
+                "calculate": "isDate(datum.year) ? utcyear(datum.year) : toNumber(datum.year)",
+                "as": "yr"
+              },
+              {
+                "filter": "isValid(datum.nights_25c_or_more) && datum.nights_25c_or_more !== ''"
+              },
+              {
+                "calculate": "toNumber(datum.nights_25c_or_more)",
+                "as": "v"
+              }
+            ],
+            "mark": {
+              "type": "bar",
+              "size": 5,
+              "color": "#c3c8d0"
+            },
+            "encoding": {
+              "x": {
+                "field": "yr",
+                "type": "quantitative",
+                "axis": {
+                  "title": "Year",
+                  "format": "d",
+                  "tickCount": 8,
+                  "grid": false
+                },
+                "scale": {
+                  "domainMin": 1927,
+                  "nice": false
+                }
+              },
+              "y": {
+                "field": "v",
+                "type": "quantitative",
+                "axis": {
+                  "title": "Nights a year, average per station",
+                  "tickCount": 6
+                },
+                "scale": {
+                  "domainMin": 0
+                }
+              },
+              "tooltip": [
+                {
+                  "field": "yr",
+                  "title": "Year",
+                  "format": "d"
+                },
+                {
+                  "field": "v",
+                  "title": "Nights of 25°C or more",
+                  "format": ".1f"
+                }
+              ]
+            }
+          },
+          {
+            "transform": [
+              {
+                "calculate": "isDate(datum.year) ? utcyear(datum.year) : toNumber(datum.year)",
+                "as": "yr"
+              },
+              {
+                "filter": "datum.yr >= 1929 && datum.yr <= 1958"
+              },
+              {
+                "calculate": "toNumber(datum.nights_25c_or_more)",
+                "as": "n"
+              },
+              {
+                "aggregate": [
+                  {
+                    "op": "mean",
+                    "field": "n",
+                    "as": "m"
+                  },
+                  {
+                    "op": "min",
+                    "field": "yr",
+                    "as": "yr"
+                  },
+                  {
+                    "op": "max",
+                    "field": "yr",
+                    "as": "yr2"
+                  }
+                ]
+              }
+            ],
+            "mark": {
+              "type": "rule",
+              "strokeWidth": 3,
+              "color": "#111827"
+            },
+            "encoding": {
+              "x": {
+                "field": "yr",
+                "type": "quantitative",
+                "axis": {
+                  "title": "Year",
+                  "format": "d",
+                  "tickCount": 8,
+                  "grid": false
+                },
+                "scale": {
+                  "domainMin": 1927,
+                  "nice": false
+                }
+              },
+              "x2": {
+                "field": "yr2"
+              },
+              "y": {
+                "field": "m",
+                "type": "quantitative"
+              },
+              "tooltip": [
+                {
+                  "field": "m",
+                  "title": "Average, 1929 to 1958",
+                  "format": ".1f"
+                }
+              ]
+            }
+          },
+          {
+            "transform": [
+              {
+                "calculate": "isDate(datum.year) ? utcyear(datum.year) : toNumber(datum.year)",
+                "as": "yr"
+              },
+              {
+                "filter": "datum.yr >= 1929 && datum.yr <= 1958"
+              },
+              {
+                "calculate": "toNumber(datum.nights_25c_or_more)",
+                "as": "n"
+              },
+              {
+                "aggregate": [
+                  {
+                    "op": "mean",
+                    "field": "n",
+                    "as": "m"
+                  },
+                  {
+                    "op": "min",
+                    "field": "yr",
+                    "as": "yr"
+                  },
+                  {
+                    "op": "max",
+                    "field": "yr",
+                    "as": "yr2"
+                  }
+                ]
+              }
+            ],
+            "mark": {
+              "type": "text",
+              "fontSize": 12,
+              "fontWeight": "bold",
+              "color": "#111827",
+              "text": "1929 to 1958: 12 a year",
+              "align": "left",
+              "dy": -56
+            },
+            "encoding": {
+              "x": {
+                "field": "yr",
+                "type": "quantitative",
+                "axis": {
+                  "title": "Year",
+                  "format": "d",
+                  "tickCount": 8,
+                  "grid": false
+                },
+                "scale": {
+                  "domainMin": 1927,
+                  "nice": false
+                }
+              },
+              "y": {
+                "field": "m",
+                "type": "quantitative"
+              }
+            }
+          },
+          {
+            "transform": [
+              {
+                "calculate": "isDate(datum.year) ? utcyear(datum.year) : toNumber(datum.year)",
+                "as": "yr"
+              },
+              {
+                "filter": "datum.yr >= 1996 && datum.yr <= 2025"
+              },
+              {
+                "calculate": "toNumber(datum.nights_25c_or_more)",
+                "as": "n"
+              },
+              {
+                "aggregate": [
+                  {
+                    "op": "mean",
+                    "field": "n",
+                    "as": "m"
+                  },
+                  {
+                    "op": "min",
+                    "field": "yr",
+                    "as": "yr"
+                  },
+                  {
+                    "op": "max",
+                    "field": "yr",
+                    "as": "yr2"
+                  }
+                ]
+              }
+            ],
+            "mark": {
+              "type": "rule",
+              "strokeWidth": 3,
+              "color": "#111827"
+            },
+            "encoding": {
+              "x": {
+                "field": "yr",
+                "type": "quantitative",
+                "axis": {
+                  "title": "Year",
+                  "format": "d",
+                  "tickCount": 8,
+                  "grid": false
+                },
+                "scale": {
+                  "domainMin": 1927,
+                  "nice": false
+                }
+              },
+              "x2": {
+                "field": "yr2"
+              },
+              "y": {
+                "field": "m",
+                "type": "quantitative"
+              },
+              "tooltip": [
+                {
+                  "field": "m",
+                  "title": "Average, 1996 to 2025",
+                  "format": ".1f"
+                }
+              ]
+            }
+          },
+          {
+            "transform": [
+              {
+                "calculate": "isDate(datum.year) ? utcyear(datum.year) : toNumber(datum.year)",
+                "as": "yr"
+              },
+              {
+                "filter": "datum.yr >= 1996 && datum.yr <= 2025"
+              },
+              {
+                "calculate": "toNumber(datum.nights_25c_or_more)",
+                "as": "n"
+              },
+              {
+                "aggregate": [
+                  {
+                    "op": "mean",
+                    "field": "n",
+                    "as": "m"
+                  },
+                  {
+                    "op": "min",
+                    "field": "yr",
+                    "as": "yr"
+                  },
+                  {
+                    "op": "max",
+                    "field": "yr",
+                    "as": "yr2"
+                  }
+                ]
+              }
+            ],
+            "mark": {
+              "type": "text",
+              "fontSize": 12,
+              "fontWeight": "bold",
+              "color": "#111827",
+              "text": "1996 to 2025: 26 a year",
+              "align": "right",
+              "dx": -6,
+              "dy": -10
+            },
+            "encoding": {
+              "x": {
+                "field": "yr",
+                "type": "quantitative",
+                "axis": {
+                  "title": "Year",
+                  "format": "d",
+                  "tickCount": 8,
+                  "grid": false
+                },
+                "scale": {
+                  "domainMin": 1927,
+                  "nice": false
+                }
+              },
+              "y": {
+                "field": "m",
+                "type": "quantitative"
+              }
+            }
+          },
+          {
+            "transform": [
+              {
+                "calculate": "isDate(datum.year) ? utcyear(datum.year) : toNumber(datum.year)",
+                "as": "yr"
+              },
+              {
+                "filter": "datum.yr == 2024"
+              },
+              {
+                "calculate": "toNumber(datum.nights_25c_or_more)",
+                "as": "v"
+              }
+            ],
+            "mark": {
+              "type": "text",
+              "fontSize": 12,
+              "color": "#6b7280",
+              "text": "2024: 45.5",
+              "align": "right",
+              "dx": -6,
+              "dy": 4
+            },
+            "encoding": {
+              "x": {
+                "field": "yr",
+                "type": "quantitative",
+                "axis": {
+                  "title": "Year",
+                  "format": "d",
+                  "tickCount": 8,
+                  "grid": false
+                },
+                "scale": {
+                  "domainMin": 1927,
+                  "nice": false
+                }
+              },
+              "y": {
+                "field": "v",
+                "type": "quantitative"
+              }
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

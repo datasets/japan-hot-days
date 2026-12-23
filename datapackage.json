@@ -1,7 +1,7 @@
 {
   "name": "japan-hot-days",
   "title": "Hot Days and Hot Nights in Japan since 1910",
-  "description": "Weather stations in Japan averaged ten days of 35°C or more in 2025, the most since 1910; a century ago it was about one a year. Days of 30°C and 35°C, nights that stay above 25°C and frost days for every year, from 13 stations little affected by city growth.",
+  "description": "Thirteen weather stations across Japan averaged ten days of 35°C or more in 2025, the most since 1910; a century ago it was about one a year. Days of 30°C and 35°C, nights of 25°C or more and frost days every year, at stations little affected by city growth.",
   "keywords": [
     "japan hot days per year",
     "japan days over 35 degrees",
@@ -106,7 +106,7 @@
   "views": [
     {
       "name": "days-of-35c",
-      "title": "Japan's stations averaged ten days of 35°C or more in 2025, the third record year in a row",
+      "title": "Thirteen Japanese stations averaged ten days of 35°C or more in 2025, the third record year in a row",
       "description": "Days a year with a high of at least 35°C (95°F), averaged over 13 weather stations little affected by city growth. Dark bars are the three record years 2023, 2024 and 2025.",
       "resources": [
         "hot-days"
@@ -314,7 +314,7 @@
     },
     {
       "name": "hot-nights",
-      "title": "Hot nights in Japan have doubled, from 12 a year in 1929–1958 to 26 a year in 1996–2025",
+      "title": "Hot nights at 13 Japanese stations have doubled, from 12 a year in 1929–1958 to 26 a year in 1996–2025",
       "description": "Days a year when the temperature never fell below 25°C (77°F), averaged over the same 13 stations. The lines are 30-year averages, the comparison the Japan Meteorological Agency makes.",
       "resources": [
         "hot-days"
